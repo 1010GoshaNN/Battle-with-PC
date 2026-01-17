@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Камень, ножницы, бумага</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: linear-gradient(135deg, #e0f7ff, #b9f2ff);;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 30px;
+      font-size: 40px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+    }
+    button:hover {
+      background: linear-gradient(45deg, #2575fc, #6a11cb); 
+}
+
+    #result {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+.side-images {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.side-images img {
+  max-width: 45%;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+  .side-images img {
+    max-width: 100%;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <h1>Игра "Камень, ножницы, бумага"</h1>
+  <p>Выберите камень, ножницы или бумагу:</p>
+
+<div class="side-images">
+  <img src="https://avatars.mds.yandex.net/i?id=dc4cfac13eb8b39a717f5a71bc06f2f60c20619e-5858959-images-thumbs&n=13" alt="Камень" class="left-image" />
+  <img src="https://yandex-images.clstorage.net/vgf53z139/66c5a9La62/Bai7PHdz39lMsz2GHPHypYEJlCqHrofrstqeFiomrS23kJVxFsCr-THiZfXe9u2VUBqujctqhXZHbRy5hDe0skD5rXAwMMCAGPMj0hTy96ecVNc7m_SDtqiYzRotJcRDlLOxTD3x0Y1OlCWj1PTrjkdY7erxL9ZpBGhgzpJb-bY-mowxV1Gg_WGTfY00zvmBnXCcOJjOgaOPyMh1c3zLa6Cmn2oXzcClfbETpOvI7L4xSPDSwUX5WRF5RtmecsCvBLmEMGJ5tddRtHC7BOrlhYBCtAaSwrSXvffbSnpg0lacu7BDFML1mWqMGaHy-vu6IW3_1t1d2GAnbUHmsk3mnQWMpw98b5Dia7BXphvN862NYZg8u-aAu7DE72ZkffVEvLGndTnF94BvsyyQyffpvy9J8v_mdvpxBEdu3ZZ24q82r5sHS0KA8FiCeZou0ceErn2QKJ31p5--9Md3VHjYaKSEl3UZzNOzc5crhvb32oYgXvTT62DeQRl2Z_mocOSECrCCC2ZMntxxo0KLL_7dupxDtCiQxYS5tPXLclFP8GWRlap3BOHfk0ySFYX29M24G1vU0P5I2UUZQ27_n0zQmDaFnjROWZTCYZVpsAXTz7KNV486sMCBkpTN7352Qe5lpaKJcDPS7ZlgtCmnysDJvzll6eHNZfRABWN6zKJb65UFurYnQWmg1nKGaqY1yuy6i3-XIrHQuZGq7-d_aETjTqCDkGQq7PKGYo8qgenEwZwYZ8He4V_lRTRkYsy-TdekN5imHld5nNBAo1mHDvHVuYh3kDyAz4mek83hd0lM9Ui5k7d8IszIunC9CqvS5PehGWbp49R8wEkXYW3rh2HpmAKnggpvRLfxeaZFhhXX9LS7Qrwntcarp77QzmpdQstNoJ2gZBb34Zt0vAiV--r6nwNA99r8X-dQIENf6o564pQ5m7g_QmW41VCsQqku0fm1oXePNqfSn5Gp_8xJf2M" alt="Ножницы" class="right-image" />
+</div>
+
+  <button onclick="play('камень')"> Камень</button>
+  <button onclick="play('ножницы')">Ножницы</button>
+  <button onclick="play('бумага')">Бумага</button>
+
+  <div id="result"></div>
+
+  <script>
+    const choices = ['камень', 'ножницы', 'бумага'];
+
+    function play(PlayerChoice) {
+      const ComputerChoice = choices[Math.floor(Math.random() * choices.length)];
+      let outcome = '';
+
+      if (PlayerChoice === ComputerChoice) {
+        outcome = 'Ух ты! Ничья! Мы оба выбрали ' + PlayerChoice;
+      } else if (
+        (PlayerChoice === 'камень' && ComputerChoice === 'бумага') ||
+        (PlayerChoice === 'ножницы' && ComputerChoice === 'камень') ||
+        (PlayerChoice === 'бумага' && ComputerChoice === 'ножницы')
+      ) {
+        outcome =  `К сожалению, вы проиграли!`;
+      } else {
+        outcome = `Поздравляю вас! Вы выиграли!`;
+      }
+
+      document.getElementById('result').textContent = outcome;
+    }
+  </script>
+
+</body>
+</html>
